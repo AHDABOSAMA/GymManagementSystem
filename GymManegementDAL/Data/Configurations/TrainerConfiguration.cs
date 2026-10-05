@@ -15,7 +15,7 @@ namespace GymManegementDAL.Data.Configurations
         {
             builder.Property(X => X.CreatedAt)
               .HasColumnName("HireDate")
-              .HasDefaultValueSql("GETDATE");
+              .HasDefaultValueSql("GETDATE()");
 
             base.Configure(builder);
         }

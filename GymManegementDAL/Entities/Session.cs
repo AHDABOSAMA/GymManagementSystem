@@ -12,7 +12,8 @@ namespace GymManegementDAL.Entities
         public string Discribtion { get; set; } = null!;
         public int Capacity { get; set; }
         public DateTime StartDate { get; set; }
-        public DateTime EndtDate { get; set; }
+        public DateTime EndDate { get; set; }
+
         #endregion
 
         #region Relationships
@@ -26,7 +27,7 @@ namespace GymManegementDAL.Entities
         public Trainer SessionTrainer { get; set; } = null!;
         #endregion
         #region Session - MemberSession
-        public ICollection<MemberSession> SessionMempers { get; set; }
+        public ICollection<MemberSession> SessionMembers { get; set; }
         #endregion
         #endregion
 
