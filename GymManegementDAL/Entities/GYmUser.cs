@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+using GymManegementDAL.Entities.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace GymManegementDAL.Entities
@@ -32,4 +33,4 @@ namespace GymManegementDAL.Entities
 
     }
 }
-}
+
