@@ -4,11 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GymManagementDAL.Entities.Enums
+namespace GymManegementDAL.Entities
 {
-    internal class Gender
+    internal class Category : BaseEntity
     {
-        Male=1,
-        Female,
+        public string CategoryName { get; set; } = null!;
+
     }
 }
