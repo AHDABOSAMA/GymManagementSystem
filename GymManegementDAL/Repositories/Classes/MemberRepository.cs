@@ -1,0 +1,42 @@
+﻿using GymManegementDAL.Data.Contexts;
+using GymManegementDAL.Entities;
+using GymManegementDAL.Repositories.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace GymManegementDAL.Repositories.Classes
+{
+    internal class MemberRepository : IMemberRepository 
+    {
+        private readonly GymPbContext _dbContext = new GymPbContext();
+        public int Add(Member member)
+        {
+            _dbContext.Members.Add(member);
+            return _dbContext.SaveChanges();
+        }
+
+        public int Delete(int Id)
+        {
+            var Member = _dbContext.Members.Find(Id);
+            if (Member is null) return 0;
+
+            _dbContext.Members.Remove(Member);
+            return _dbContext.SaveChanges();
+        }
+
+        public IEnumerable<Member> GetAll()=> _dbContext.Members.ToList();
+        
+
+        public Member? GetBYId(int Id) => _dbContext.Members.Find(Id);
+        
+
+        public int Update(Member member)
+        {
+            _dbContext.Members.Update(member);
+            return _dbContext.SaveChanges();
+        }
+    }
+}
