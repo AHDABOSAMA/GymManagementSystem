@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace GymManegementDAL.Entities
 { 
    // 1-1 RelationShip With Memper[PK]
-    internal class HealthRecord : BaseEntity
+    public class HealthRecord : BaseEntity
     {
         public decimal Height { get; set; }
         public decimal Weight { get; set; }

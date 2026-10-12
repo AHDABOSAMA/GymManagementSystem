@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace GymManegementDAL.Entities
 {
-    internal class Plan : BaseEntity
+    public class Plan : BaseEntity
     {
         #region Properties
         public string Name { get; set; } = null!;

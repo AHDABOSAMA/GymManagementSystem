@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace GymManegementDAL.Entities
 { 
-    internal class MemberSession : BaseEntity
+    public class MemberSession : BaseEntity
     {
         public bool IsAttended { get; set; }
         public Member Member { get; set; } = null!;

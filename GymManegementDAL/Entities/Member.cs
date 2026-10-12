@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace GymManegementDAL.Entities
 {
-    internal class Member : GYmUser
+    public class Member : GYmUser
     {
         //JoinedDate == CreatedAt of BaseEntity
         public string? Photo { get; set; }

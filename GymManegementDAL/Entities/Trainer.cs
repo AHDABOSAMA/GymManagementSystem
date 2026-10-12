@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace GymManegementDAL.Entities
 {
-    internal class Trainer : GYmUser
+    public class Trainer : GYmUser
     {
         public Specialties Specialties { get; set; }
         public ICollection <Session> TrainerSessions { get; set; } = null!;

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace GymManegementDAL.Entities
 {
-    internal class Membership : BaseEntity
+    public class Membership : BaseEntity
     {
         public DateTime EndDate { get; set; }
         public String Status { 

@@ -1,3 +1,5 @@
+using GymManegementDAL.Data.Contexts;
+using Microsoft.EntityFrameworkCore;
 namespace GymManagementSystemSolution
 {
     public class Program
@@ -8,7 +10,13 @@ namespace GymManagementSystemSolution
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
-
+            builder.Services.AddDbContext<GymDbContext>( options =>
+            {
+               // options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"]);
+                // options.UseSqlServer(builder.Configuration["ConnectionStrings:DefaultConnection"]);
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            }
+                );
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

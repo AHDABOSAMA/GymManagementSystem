@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GymManegementDAL.Entities
 {
-    internal class GYmUser : BaseEntity
+    public class GYmUser : BaseEntity
     {
         public string Name { get; set; } = null!;
         public string Email { get; set; } = null!;
@@ -24,7 +24,7 @@ namespace GymManegementDAL.Entities
     }
 
     [Owned]
-    class Address
+    public class Address
     {
         public string BuildingNumber { get; set; }
         public string Street { get; set; } = null!;
