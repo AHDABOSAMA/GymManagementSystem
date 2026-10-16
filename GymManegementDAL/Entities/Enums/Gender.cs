@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GymManagementDAL.Entities.Enums
+namespace GymManegementDAL.Entities.Enums
 {
-    internal class Gender
+    public enum Gender
     {
         Male=1,
         Female,

@@ -1,13 +1,15 @@
-﻿using GymManagementDAL.Entities.Enums;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+using GymManegementDAL.Entities.Enums;
+using Microsoft.EntityFrameworkCore;
 
-namespace GymManagementDAL.Entities
+namespace GymManegementDAL.Entities
 {
-    internal class GYmUser : BaseEntity
+    public class GYmUser : BaseEntity
     {
         public string Name { get; set; } = null!;
         public string Email { get; set; } = null!;
@@ -22,7 +24,7 @@ namespace GymManagementDAL.Entities
     }
 
     [Owned]
-    class Address
+    public class Address
     {
         public string BuildingNumber { get; set; }
         public string Street { get; set; } = null!;
@@ -31,4 +33,4 @@ namespace GymManagementDAL.Entities
 
     }
 }
-}
+
