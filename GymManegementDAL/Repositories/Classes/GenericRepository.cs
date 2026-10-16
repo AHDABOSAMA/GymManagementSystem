@@ -10,33 +10,35 @@ using System.Threading.Tasks;
 
 namespace GymManegementDAL.Repositories.Classes
 {
-    public class TrainerRepository : ITrainerRepository
+    internal class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEntity : BaseEntity , new()
     {
         private readonly GymDbContext _dbContext;
-        public TrainerRepository(GymDbContext dbContext)
+
+        public GenericRepository(GymDbContext dbContext)
         {
             _dbContext = dbContext;
         }
-        public int Add(Trainer trainer)
+        public int Add(TEntity entity)
         {
-            _dbContext.Trainers.Add(trainer);
+            _dbContext.Set<TEntity>().Add(entity);
             return _dbContext.SaveChanges();
         }
 
-        public int Delete(Trainer trainer)
+        public int Delete(TEntity entity)
         {
-            _dbContext.Trainers.Remove(trainer);
+            _dbContext.Set<TEntity>().Remove(entity);
             return _dbContext.SaveChanges();
-
         }
 
-        public IEnumerable<Trainer> GetAll() => _dbContext.Trainers.ToList();
+        public IEnumerable<TEntity> GetAll() => _dbContext.Set<TEntity>().AsNoTracking().ToList();
 
-        public Trainer? GetById(int Id) => _dbContext.Trainers.Find(Id);
 
-        public int Update(Trainer trainer)
+        public TEntity? GetById(int Id) => _dbContext.Set<TEntity>().Find(Id);
+
+
+        public int Update(TEntity entity)
         {
-            _dbContext.Trainers.Update(trainer);
+            _dbContext.Set<TEntity>().Update(entity);
             return _dbContext.SaveChanges();
         }
     }
