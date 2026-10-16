@@ -12,7 +12,7 @@ namespace GymManegementDAL.Repositories.Interfaces
         //Getall
         IEnumerable<Member> GetAll();
         //GetById
-        Member? GetBYId(int Id);
+        Member? GetById(int Id);
         //Add
         int Add(Member member);
         //Update

@@ -32,7 +32,7 @@ namespace GymManegementDAL.Repositories.Classes
 
         public IEnumerable<Trainer> GetAll() => _dbContext.Trainers.ToList();
 
-        public Trainer? GetBYId(int Id) => _dbContext.Trainers.Find(Id);
+        public Trainer? GetById(int Id) => _dbContext.Trainers.Find(Id);
 
         public int Update(Trainer trainer)
         {

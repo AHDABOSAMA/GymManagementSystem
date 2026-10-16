@@ -37,7 +37,7 @@ namespace GymManegementDAL.Repositories.Classes
         public IEnumerable<Member> GetAll()=> _dbContext.Members.ToList();
         
 
-        public Member? GetBYId(int Id) => _dbContext.Members.Find(Id);
+        public Member? GetById(int Id) => _dbContext.Members.Find(Id);
         
 
         public int Update(Member member)

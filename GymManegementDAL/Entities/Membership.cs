@@ -14,11 +14,11 @@ namespace GymManegementDAL.Entities
             { 
                 if (EndDate >= DateTime.Now)
                 {
-                    return "Expired";
+                    return "Active";
                 }
                 else
                 {
-                    return "Active";
+                    return "Expired";
                 }
 
             }  
