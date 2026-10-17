@@ -7,10 +7,10 @@ using System.Threading.Tasks;
 
 namespace GymManegementDAL.Repositories.Interfaces
 {
-    internal interface IGenericRepository <TEntity> where TEntity : BaseEntity, new()
+    public interface IGenericRepository <TEntity> where TEntity : BaseEntity, new()
     {
         TEntity? GetById(int Id);
-        IEnumerable<TEntity> GetAll();
+        IEnumerable<TEntity> GetAll(Func<TEntity, bool>? condition = null);
         int Add (TEntity entity);
         int Update (TEntity entity);
         int Delete (TEntity entity);

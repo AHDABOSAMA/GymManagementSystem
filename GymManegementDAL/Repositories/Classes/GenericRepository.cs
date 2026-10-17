@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace GymManegementDAL.Repositories.Classes
 {
-    internal class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEntity : BaseEntity , new()
+    public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEntity : BaseEntity , new()
     {
         private readonly GymDbContext _dbContext;
 
@@ -30,8 +30,15 @@ namespace GymManegementDAL.Repositories.Classes
             return _dbContext.SaveChanges();
         }
 
-        public IEnumerable<TEntity> GetAll() => _dbContext.Set<TEntity>().AsNoTracking().ToList();
+        public IEnumerable<TEntity> GetAll(Func<TEntity, bool>? condition = null)
+        {
+            if(condition is  null)
+                return _dbContext.Set<TEntity>().AsNoTracking().ToList();
+            else
+                return _dbContext.Set<TEntity>().AsNoTracking().Where(condition).ToList();
 
+
+        }
 
         public TEntity? GetById(int Id) => _dbContext.Set<TEntity>().Find(Id);
 
