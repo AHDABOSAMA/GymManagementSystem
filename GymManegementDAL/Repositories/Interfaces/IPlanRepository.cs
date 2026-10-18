@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace GymManegementDAL.Repositories.Interfaces
 {
-    internal interface IPlanRepository
+    public interface IPlanRepository
     {
         IEnumerable<Plan> GetAll();
         Plan? GetById(int Id);

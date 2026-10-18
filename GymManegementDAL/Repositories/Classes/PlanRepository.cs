@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace GymManegementDAL.Repositories.Classes
 {
-    internal class PlanRepository : IPlanRepository
+    public class PlanRepository : IPlanRepository
     {
         private readonly GymDbContext _dbContext;
         public PlanRepository (GymDbContext dbcontext)

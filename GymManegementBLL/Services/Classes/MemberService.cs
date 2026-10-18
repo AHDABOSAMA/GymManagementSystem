@@ -13,10 +13,17 @@ namespace GymManegementBLL.Services.Classes
     internal class MemberService : IMemberService
     {
         private readonly IGenericRepository<Member> _memberRepository;
+        private readonly IGenericRepository<Membership> _membershipRepository;
+        private readonly IPlanRepository _planRepository;
 
-        public MemberService(IGenericRepository<Member> memberRepository)
+        public MemberService(IGenericRepository<Member> memberRepository,
+            IGenericRepository<Membership> membershipRepository,
+            IPlanRepository planRepository
+            )
         {
             _memberRepository = memberRepository;
+            this._membershipRepository = membershipRepository;
+            this._planRepository = planRepository;
         }
 
         public bool CreateMember(CreateMemberViewModel createdmember)
@@ -79,6 +86,33 @@ namespace GymManegementBLL.Services.Classes
             );
             return MemberViewModels;
 
+        }
+
+        public MemberViewModel? GetMemberDetails(int MemberId)
+        {
+            var Member = _memberRepository.GetById( MemberId );
+            if ( Member is null )  return null; 
+            var ViewModel = new MemberViewModel()
+            {
+               Name = Member.Name,
+               Email = Member.Email,
+               Phone = Member.Phone,
+               Photo = Member.Photo,
+               Gender= Member.Gender.ToString(),
+               DateOfBirth = Member.DateOfBirth.ToShortDateString(),
+               Address = $"{Member.Address.BuildingNumber}-{Member.Address.Street}-{Member.Address.City}",
+
+            };
+            //Active Membership
+            var ActiveMemberShip = _membershipRepository.GetAll(X=> X.MemberId == MemberId && X.Status=="Active").FirstOrDefault();
+            if ( ActiveMemberShip is not null)
+            {
+                ViewModel.MembershipStartDate = ActiveMemberShip.CreatedAt.ToShortDateString();
+                ViewModel.MembershipEndDate = ActiveMemberShip.EndDate.ToShortDateString();
+                var Plan = _planRepository.GetById(ActiveMemberShip.PlanId);
+                ViewModel.PlanName = Plan?.Name;
+            }
+            return ViewModel;
         }
     }
 }

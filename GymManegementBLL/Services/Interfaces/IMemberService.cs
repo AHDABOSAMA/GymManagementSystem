@@ -11,5 +11,6 @@ namespace GymManegementBLL.Services.Interfaces
     {
         IEnumerable<MemberViewModel> GetAllMembers();
         bool CreateMember(CreateMemberViewModel createdmember);
+        MemberViewModel? GetMemberDetails(int MemberId);
     }
 }
