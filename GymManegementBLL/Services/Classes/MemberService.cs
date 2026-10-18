@@ -34,10 +34,8 @@ namespace GymManegementBLL.Services.Classes
             try
             {
                 //Check If Email Is Exists
-                var emailExists = _memberRepository.GetAll(X => X.Email == createdmember.Email).Any();
                 //Check If Phone Is Exists
-                var phoneExists = _memberRepository.GetAll(X => X.Phone == createdmember.Phone).Any();
-                if (emailExists || phoneExists) return false;
+                if (IsEmailExists(createdmember.Email) || IsPhoneExists(createdmember.Phone)) return false;
 
                 //If Not Add Member And True If Added
                 var member = new Member()
@@ -130,5 +128,60 @@ namespace GymManegementBLL.Services.Classes
                 Note = MemberHealthRecord.Note
             };
         }
+
+        public MemberToUpdateViewModel? GetMemberToUpdate(int MemberId)
+        {
+            var Member = _memberRepository.GetById( MemberId );
+            if ( Member is null ) return null;
+            return new MemberToUpdateViewModel()
+            {
+                Name = Member.Name,
+                Photo = Member.Photo,
+                Email = Member.Email,
+                Phone = Member.Phone,
+                BuildingNumber = Member.Address.BuildingNumber,
+                Street = Member.Address.Street,
+                City = Member.Address.City
+            };
+        }
+
+
+
+        public bool UpdateMemberDetails(int Id, MemberToUpdateViewModel UpdatedMember)
+        {
+            try
+            {
+                if (IsEmailExists(UpdatedMember.Email) || IsPhoneExists(UpdatedMember.Phone)) return false;
+
+                var Member = _memberRepository.GetById(Id);
+                if ( Member is null ) return false;
+                Member.Email = UpdatedMember.Email;
+                Member.Phone = UpdatedMember.Phone;
+                Member.Address.BuildingNumber = UpdatedMember.BuildingNumber;
+                Member.Address.Street=UpdatedMember.Street;
+                Member.Address.City=UpdatedMember.City;
+                Member.UpdatedAt= DateTime.Now;
+                return _memberRepository.Update( Member ) > 0;
+
+
+
+            }
+            catch 
+            {
+
+                return false;
+            }
+        }
+
+        #region Helper Methods
+        private bool IsEmailExists(string email)
+        {
+            return _memberRepository.GetAll(X=>X.Email == email).Any();
+        }
+        private bool IsPhoneExists(string phone)
+        {
+            return _memberRepository.GetAll(X => X.Phone == phone).Any();
+        }
+        #endregion
     }
 }
