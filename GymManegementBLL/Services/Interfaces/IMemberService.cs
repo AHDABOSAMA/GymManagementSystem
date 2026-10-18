@@ -15,5 +15,6 @@ namespace GymManegementBLL.Services.Interfaces
         HealthRecordViewModel? GetMemberHealthRecordDetails(int MemberId);
         MemberToUpdateViewModel? GetMemberToUpdate(int MemberId);
         bool UpdateMemberDetails(int Id,MemberToUpdateViewModel UpdatedMember);
+        bool RemoveMember(int MemberId);
     }
 }

@@ -16,17 +16,20 @@ namespace GymManegementBLL.Services.Classes
         private readonly IGenericRepository<Membership> _membershipRepository;
         private readonly IPlanRepository _planRepository;
         private readonly IGenericRepository<HealthRecord> _healthRecordRepository;
+        private readonly IGenericRepository<MemberSession> _memberSessionRepository;
 
         public MemberService(IGenericRepository<Member> memberRepository,
             IGenericRepository<Membership> membershipRepository,
             IPlanRepository planRepository,
-            IGenericRepository<HealthRecord> healthRecordRepository
+            IGenericRepository<HealthRecord> healthRecordRepository,
+            IGenericRepository<MemberSession> memberSessionRepository
             )
         {
             _memberRepository = memberRepository;
             this._membershipRepository = membershipRepository;
             this._planRepository = planRepository;
             this._healthRecordRepository = healthRecordRepository;
+            this._memberSessionRepository = memberSessionRepository;
         }
 
         public bool CreateMember(CreateMemberViewModel createdmember)
@@ -145,7 +148,31 @@ namespace GymManegementBLL.Services.Classes
             };
         }
 
+        public bool RemoveMember(int MemberId)
+        {
+            var Member = _memberRepository.GetById(MemberId);
+            if ( Member is null ) return false;
+            var HasActiveMemberSessions = _memberSessionRepository.GetAll(X=>X.MemberId == MemberId&& X.Session.StartDate>DateTime.Now).Any();
+            if ( HasActiveMemberSessions ) return false;
+            var MemberShips = _membershipRepository.GetAll(X => X.MemberId == MemberId);
+            try
+            {
+                if (MemberShips.Any())
+                {
+                    foreach (var MemberShip in MemberShips) 
+                    { 
+                        _membershipRepository.Delete(MemberShip);
+                    }
 
+                }
+                return _memberRepository.Delete(Member)>0;
+            }
+            catch 
+            {
+
+                return false;
+            }
+        }
 
         public bool UpdateMemberDetails(int Id, MemberToUpdateViewModel UpdatedMember)
         {
