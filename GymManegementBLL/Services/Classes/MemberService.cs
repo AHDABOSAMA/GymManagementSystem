@@ -15,15 +15,18 @@ namespace GymManegementBLL.Services.Classes
         private readonly IGenericRepository<Member> _memberRepository;
         private readonly IGenericRepository<Membership> _membershipRepository;
         private readonly IPlanRepository _planRepository;
+        private readonly IGenericRepository<HealthRecord> _healthRecordRepository;
 
         public MemberService(IGenericRepository<Member> memberRepository,
             IGenericRepository<Membership> membershipRepository,
-            IPlanRepository planRepository
+            IPlanRepository planRepository,
+            IGenericRepository<HealthRecord> healthRecordRepository
             )
         {
             _memberRepository = memberRepository;
             this._membershipRepository = membershipRepository;
             this._planRepository = planRepository;
+            this._healthRecordRepository = healthRecordRepository;
         }
 
         public bool CreateMember(CreateMemberViewModel createdmember)
@@ -113,6 +116,19 @@ namespace GymManegementBLL.Services.Classes
                 ViewModel.PlanName = Plan?.Name;
             }
             return ViewModel;
+        }
+
+        public HealthRecordViewModel? GetMemberHealthRecordDetails(int MemberId)
+        {
+            var MemberHealthRecord = _healthRecordRepository.GetById( MemberId );
+            if ( MemberHealthRecord is null ) return null;
+            return new HealthRecordViewModel()
+            {
+                BloodType = MemberHealthRecord.BloodType,
+                Hight = MemberHealthRecord.Height,
+                Weight = MemberHealthRecord.Weight,
+                Note = MemberHealthRecord.Note
+            };
         }
     }
 }
