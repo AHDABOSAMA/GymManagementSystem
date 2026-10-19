@@ -16,7 +16,7 @@ namespace GymManegementBLL.Services.Classes
 
         public MemberService(IUnitOfWork unitOfWork)
         {
-            this._unitOfWork = unitOfWork;
+            _unitOfWork = unitOfWork;
         }
 
         public bool CreateMember(CreateMemberViewModel createdmember)
