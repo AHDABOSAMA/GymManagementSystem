@@ -1,16 +1,16 @@
 ﻿using GymManegementDAL.Entities;
 using System;
 using System.Collections.Generic;
+using System.Formats.Tar;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace GymManegementDAL.Repositories.Interfaces
 {
-    public interface IPlanRepository
+    public interface IUnitOfWork
     {
-        IEnumerable<Plan> GetAll();
-        Plan? GetById(int Id);
-        int Update(Plan plan);
+        IGenericRepository<TEntity> GetRepository<TEntity>() where TEntity : BaseEntity , new();
+        int SaveChanges();
     }
 }
