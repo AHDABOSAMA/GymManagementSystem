@@ -1,4 +1,5 @@
 ﻿using GymManegementBLL.ViewModels.SessionViewModels;
+using GymManegementDAL.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,5 +11,6 @@ namespace GymManegementBLL.Services.Interfaces
     internal interface ISessionService
     {
         IEnumerable<SessionViewModel> GetAllSessions();
+        SessionViewModel? GetSessionById(int sessionId);
     }
 }

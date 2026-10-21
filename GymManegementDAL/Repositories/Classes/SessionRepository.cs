@@ -30,5 +30,13 @@ namespace GymManegementDAL.Repositories.Classes
         {
             return _dbContext.MemberSessions.Count(X => X.SessionId == sessionId);
         }
+
+        public Session? GetSessionWithTrainerAndCategory(int sessionId)
+        {
+            return _dbContext.Sessions.Include(X => X.SessionTrainer)
+                                      .Include(X => X.SessionCategory)
+                                      .FirstOrDefault(X => X.Id == sessionId);
+
+        }
     }
 }
