@@ -20,6 +20,7 @@ namespace GymManegementBLL
                 .ForMember(dest => dest.TrainerName, Options => Options.MapFrom(srs => srs.SessionTrainer.Name))
                 .ForMember(dest => dest.AvailableSlots, Options => Options.Ignore());
             CreateMap<CreateSessionViewModel, Session>();
+            CreateMap<Session, UpdateSessionViewModel>().ReverseMap();
         }
     }
 }

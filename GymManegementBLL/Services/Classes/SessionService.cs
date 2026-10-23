@@ -94,7 +94,77 @@ namespace GymManegementBLL.Services.Classes
 
         }
 
+        public UpdateSessionViewModel? GetSessionToUpdate(int sessionId)
+        {
+            var  Session = _unitOfWork.SessionRepository.GetById(sessionId);
+            if(!IsSessionAvailableForUpdating(Session!)) return null;
+            return _mapper.Map<UpdateSessionViewModel>(Session);
+
+        }
+
+        public bool UpdateSession(UpdateSessionViewModel UpdatedSession, int sessionId)
+        {
+            try
+            {
+                var Session = _unitOfWork.SessionRepository.GetById(sessionId);
+                if(!IsSessionAvailableForUpdating(Session!))  return false; 
+                if (!IsTrainerExists(sessionId)) return false;
+                if (!IsDateTimeValid(UpdatedSession.StartDate,UpdatedSession.EndDate)) return false ;
+                _mapper.Map(UpdatedSession,Session);
+                Session.UpdatedAt = DateTime.Now;
+                return _unitOfWork.SaveChanges()>0;
+
+            }
+            catch (Exception ex)
+            {
+
+                Console.WriteLine($"Update Session Failed : {ex}");
+                return false ;
+            }
+        }
+
+        public bool RemoveSession(int sessionId)
+        {
+            try
+            {
+                var Session = _unitOfWork.SessionRepository.GetById(sessionId);
+                if(!IsSessionAvailableForRemoving(Session!)) return false;
+                _unitOfWork.SessionRepository.Delete(Session!);
+                return _unitOfWork.SaveChanges()>0;
+
+
+            }
+            catch (Exception ex)
+            {
+
+                Console.WriteLine($"Update Session Failed : {ex}");
+                return false;
+            }
+        }
+
         #region Helper Method
+
+        private bool IsSessionAvailableForUpdating (Session session)
+        {
+            if (session is null ) return false;
+            if(session.EndDate <  DateTime.Now) return false;
+            if (session.StartDate <= DateTime.Now) return false; 
+            var HasAvtiveBooking = _unitOfWork.SessionRepository.GetCountOfBookedSlots(session.Id) >0;
+            if (HasAvtiveBooking) return false;
+            return true;
+
+        }
+
+        private bool IsSessionAvailableForRemoving(Session session)
+        {
+            if (session is null) return false;
+            if (session.StartDate <= DateTime.Now && session.EndDate > DateTime.Now) return false;
+            if (session.StartDate > DateTime.Now) return false;
+            var HasAvtiveBooking = _unitOfWork.SessionRepository.GetCountOfBookedSlots(session.Id) > 0;
+            if (HasAvtiveBooking) return false;
+            return true;
+
+        }
         private bool IsTrainerExists(int TrainerId)
         {
             return _unitOfWork.GetRepository<Trainer>().GetById(TrainerId) is not null;
@@ -109,6 +179,9 @@ namespace GymManegementBLL.Services.Classes
         {
             return StartDate < EndDate;
         }
+
+
+
 
 
         #endregion
