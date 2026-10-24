@@ -1,7 +1,11 @@
+using GymManegementBLL;
 using GymManegementDAL.Data.Contexts;
+using GymManegementDAL.Data.DataSeed;
 using GymManegementDAL.Repositories.Classes;
 using GymManegementDAL.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+
+
 namespace GymManagementSystemSolution
 {
     public class Program
@@ -22,8 +26,19 @@ namespace GymManagementSystemSolution
             //builder.Services.AddScoped(typeof(IGenericRepository<>),typeof(GenericRepository<>));
             //builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+            builder.Services.AddScoped<ISessionRepository, SessionRepository>();
+            builder.Services.AddAutoMapper(X => X.AddProfile(new MappingProfiles()));
             var app = builder.Build();
-
+            #region Data Seeding
+            using var Scope = app.Services.CreateScope();
+            var dbContext = Scope.ServiceProvider.GetRequiredService<GymDbContext>();
+            var PendingMigrations = dbContext.Database.GetPendingMigrations();
+            if (PendingMigrations?.Any() ?? false)
+            {
+                dbContext.Database.Migrate();
+            }
+            GymDbContextSeeding.SeedData(dbContext);
+            #endregion
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
