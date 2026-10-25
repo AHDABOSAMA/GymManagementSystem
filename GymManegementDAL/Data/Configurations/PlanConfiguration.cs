@@ -16,7 +16,7 @@ namespace GymManegementDAL.Data.Configurations
             builder.Property(X => X.Name)
                 .HasColumnType("varchar")
                 .HasMaxLength(50);
-            builder.Property(X => X.Discreption)
+            builder.Property(X => X.Description)
                 .HasColumnType("varchar")
                 .HasMaxLength(100);
             builder.Property(X => X.Price)

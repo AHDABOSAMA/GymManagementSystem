@@ -1,4 +1,5 @@
-﻿using GymManegementBLL.Services.Interfaces;
+﻿using AutoMapper;
+using GymManegementBLL.Services.Interfaces;
 using GymManegementBLL.ViewModels.PlanViewModels;
 using GymManegementDAL.Entities;
 using GymManegementDAL.Repositories.Classes;
@@ -13,53 +14,36 @@ namespace GymManegementBLL.Services.Classes
 {
     internal class PlanService : IPlanService
     {
-        private readonly IUnitOfWork _unitOfWork;
+        
 
-        public PlanService(IUnitOfWork UnitOfWork)
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
+
+        public PlanService(IUnitOfWork UnitOfWork , IMapper mapper)
         {
             _unitOfWork = UnitOfWork;
+            _mapper = mapper;
         }
+
         public IEnumerable<PlanViewModel> GetAllPlans()
         {
             var plans = _unitOfWork.GetRepository<Plan>().GetAll();
             if (plans is null || !plans.Any()) return [];
-            return plans.Select(P => new PlanViewModel()
-            {
-                Id = P.Id,
-                Name = P.Name,
-                Description = P.Description,
-                Price = P.Price,
-                DurationDays = P.DurationInDays,
-                IsActive = P.IsActive
-            });
+            var PlanViewModels = _mapper.Map<IEnumerable <PlanViewModel>>(plans);
+            return PlanViewModels;
         }
 
         public PlanViewModel? GetPlanById(int PlanId)
         {
             var Plan = _unitOfWork.GetRepository<Plan>().GetById(PlanId);
-            if (Plan is null) return null;
-            return new PlanViewModel()
-            {
-                Id = Plan.Id,
-                Name = Plan.Name,
-                Description = Plan.Description,
-                Price = Plan.Price,
-                DurationDays = Plan.DurationInDays,
-                IsActive = Plan.IsActive
-            };
+            return _mapper.Map<PlanViewModel>(Plan);
         }
 
         public UpdatePlanViewModel? GetPlanToUpdate(int PlanId)
         {
             var Plan = _unitOfWork.GetRepository<Plan>().GetById(PlanId);
             if (Plan is null || Plan.IsActive == false || HasActiveMemberships(PlanId)) return null;
-            return new UpdatePlanViewModel()
-            {
-                Description = Plan.Description,
-                DurationDays = Plan.DurationInDays,
-                Price = Plan.Price,
-                PlanName = Plan.Name
-            };
+            return _mapper.Map<UpdatePlanViewModel>(Plan);
 
         }
 
@@ -88,8 +72,7 @@ namespace GymManegementBLL.Services.Classes
             {
                 var Plan = _unitOfWork.GetRepository<Plan>().GetById(PlanId);
                 if (Plan is null || HasActiveMemberships(PlanId)) return false;
-                (Plan.Description, Plan.Price, Plan.DurationInDays, Plan.UpdatedAt)
-                    = (UpdatedPlan.Description, UpdatedPlan.Price, UpdatedPlan.DurationDays, DateTime.Now);
+                Plan = _mapper.Map(UpdatedPlan, Plan);
                 _unitOfWork.GetRepository<Plan>().Update(Plan);
                 return _unitOfWork.SaveChanges() > 0;
 

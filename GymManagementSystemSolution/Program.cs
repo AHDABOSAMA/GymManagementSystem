@@ -1,4 +1,6 @@
 using GymManegementBLL;
+using GymManegementBLL.Services.Classes;
+using GymManegementBLL.Services.Interfaces;
 using GymManegementDAL.Data.Contexts;
 using GymManegementDAL.Data.DataSeed;
 using GymManegementDAL.Repositories.Classes;
@@ -28,6 +30,8 @@ namespace GymManagementSystemSolution
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
             builder.Services.AddScoped<ISessionRepository, SessionRepository>();
             builder.Services.AddAutoMapper(X => X.AddProfile(new MappingProfiles()));
+            
+            builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
             var app = builder.Build();
             #region Data Seeding
             using var Scope = app.Services.CreateScope();
