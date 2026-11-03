@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace GymManegementBLL.Services.Classes
 {
-    internal class MemberService : IMemberService
+    public class MemberService : IMemberService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -74,7 +74,8 @@ namespace GymManegementBLL.Services.Classes
         {
             var MemberHealthRecord = _unitOfWork.GetRepository<HealthRecord>().GetById( MemberId );
             if ( MemberHealthRecord is null ) return null;
-            return new HealthRecordViewModel = _mapper.Map<HealthRecordViewModel>( MemberHealthRecord );
+
+            return _mapper.Map<HealthRecordViewModel>( MemberHealthRecord );
             
         }
 
