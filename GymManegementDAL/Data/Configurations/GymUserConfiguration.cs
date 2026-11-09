@@ -44,7 +44,8 @@ namespace GymManegementDAL.Data.Configurations
                 .HasMaxLength(30);
 
                 AddressBuilder.Property(X => X.BuildingNumber)
-                .HasColumnName("BuildingNumber");
+                .HasColumnName("BuildingNumber")
+                .HasColumnType("int");
             });
         }
     }
