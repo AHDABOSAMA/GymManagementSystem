@@ -120,7 +120,11 @@ namespace GymManegementBLL.Services.Classes
         {
             try
             {
-                if (IsEmailExists(UpdatedMember.Email) || IsPhoneExists(UpdatedMember.Phone)) return false;
+                var EmailExists = _unitOfWork.GetRepository<Member>()
+                    .GetAll(X => X.Email == UpdatedMember.Email && X.Id != Id);
+                var PhoneExists = _unitOfWork.GetRepository<Member>()
+                    .GetAll(X => X.Phone == UpdatedMember.Phone && X.Id != Id);
+                if (EmailExists.Any() || PhoneExists.Any()) return false;
                 var Repo = _unitOfWork.GetRepository<Member>();
                 var Member = Repo.GetById(Id);
                 if ( Member is null ) return false;
