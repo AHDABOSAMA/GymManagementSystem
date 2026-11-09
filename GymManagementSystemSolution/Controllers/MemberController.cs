@@ -80,7 +80,6 @@ namespace GymManagementPL.Controllers
 
         }
         #endregion
-
         #region Edit Member
         public  ActionResult MemberEdit(int id)
         {
@@ -110,6 +109,38 @@ namespace GymManagementPL.Controllers
             else
             {
                 TempData["ErrorMessage"] = "Failed To Update Member";
+            }
+            return RedirectToAction(nameof(Index));
+        }
+        #endregion
+        #region Dekete Member
+        public ActionResult Delete(int id)
+        {
+            if (id <= 0)
+            {
+                TempData["ErrorMessage"] = "Id of Member Can Not Be 0 Or Negative Number";
+                return RedirectToAction(nameof(Index));
+            }
+            var Member = _memberService.GetMemberDetails(id);
+            if (Member is null)
+            {
+                TempData["ErrorMessage"] = "Member Not Found";
+                return RedirectToAction(nameof(Index));
+            }
+            ViewBag.MemberId = id;  
+            return View();
+        }
+        [HttpPost]
+        public ActionResult DeleteConfirmed([FromForm]int id) 
+        { 
+            var Result = _memberService.RemoveMember(id);
+            if(Result)
+            {
+                TempData["SuccessMessage"] = "Member Deleted Successfully";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Failed To Delete Member";
             }
             return RedirectToAction(nameof(Index));
         }

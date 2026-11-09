@@ -93,8 +93,11 @@ namespace GymManegementBLL.Services.Classes
             var MembershipRepo = _unitOfWork.GetRepository<Membership>();
             var Member = MemberRepo.GetById(MemberId);
             if ( Member is null ) return false;
-            var HasActiveMemberSessions = _unitOfWork.GetRepository<MemberSession>().GetAll(X=>X.MemberId == MemberId&& X.Session.StartDate>DateTime.Now).Any();
-            if ( HasActiveMemberSessions ) return false;
+            var SessionIds = _unitOfWork.GetRepository<MemberSession>().GetAll(X=>X.MemberId == MemberId)
+                .Select(x=>x.SessionId);
+            var HasFutureSessions = _unitOfWork.GetRepository<Session>().GetAll(
+                X=> SessionIds.Contains(X.Id) && X.StartDate > DateTime.Now).Any();
+            if (HasFutureSessions) return false;
             var MemberShips = MembershipRepo.GetAll(X => X.MemberId == MemberId);
             try
             {
