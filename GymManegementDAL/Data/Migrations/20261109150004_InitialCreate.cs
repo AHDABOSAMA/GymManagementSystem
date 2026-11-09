@@ -44,7 +44,7 @@ namespace GymManegementDAL.Data.Migrations
                     Phone = table.Column<string>(type: "varchar(50)", maxLength: 11, nullable: false),
                     DateOfBirth = table.Column<DateOnly>(type: "date", nullable: false),
                     Gender = table.Column<int>(type: "int", nullable: false),
-                    BuildingNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    BuildingNumber = table.Column<int>(type: "int", nullable: false),
                     Street = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
                     City = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false)
                 },
@@ -62,7 +62,7 @@ namespace GymManegementDAL.Data.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Name = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),
-                    Discreption = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    Description = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
                     DurationInDays = table.Column<int>(type: "int", nullable: false),
                     Price = table.Column<decimal>(type: "decimal(10,2)", precision: 10, scale: 2, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
@@ -89,7 +89,7 @@ namespace GymManegementDAL.Data.Migrations
                     Phone = table.Column<string>(type: "varchar(50)", maxLength: 11, nullable: false),
                     DateOfBirth = table.Column<DateOnly>(type: "date", nullable: false),
                     Gender = table.Column<int>(type: "int", nullable: false),
-                    BuildingNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    BuildingNumber = table.Column<int>(type: "int", nullable: false),
                     Street = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
                     City = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false)
                 },

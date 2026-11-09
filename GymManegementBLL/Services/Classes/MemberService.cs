@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace GymManegementBLL.Services.Classes
 {
-    internal class MemberService : IMemberService
+    public class MemberService : IMemberService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -74,7 +74,8 @@ namespace GymManegementBLL.Services.Classes
         {
             var MemberHealthRecord = _unitOfWork.GetRepository<HealthRecord>().GetById( MemberId );
             if ( MemberHealthRecord is null ) return null;
-            return new HealthRecordViewModel = _mapper.Map<HealthRecordViewModel>( MemberHealthRecord );
+
+            return _mapper.Map<HealthRecordViewModel>( MemberHealthRecord );
             
         }
 
@@ -92,8 +93,11 @@ namespace GymManegementBLL.Services.Classes
             var MembershipRepo = _unitOfWork.GetRepository<Membership>();
             var Member = MemberRepo.GetById(MemberId);
             if ( Member is null ) return false;
-            var HasActiveMemberSessions = _unitOfWork.GetRepository<MemberSession>().GetAll(X=>X.MemberId == MemberId&& X.Session.StartDate>DateTime.Now).Any();
-            if ( HasActiveMemberSessions ) return false;
+            var SessionIds = _unitOfWork.GetRepository<MemberSession>().GetAll(X=>X.MemberId == MemberId)
+                .Select(x=>x.SessionId);
+            var HasFutureSessions = _unitOfWork.GetRepository<Session>().GetAll(
+                X=> SessionIds.Contains(X.Id) && X.StartDate > DateTime.Now).Any();
+            if (HasFutureSessions) return false;
             var MemberShips = MembershipRepo.GetAll(X => X.MemberId == MemberId);
             try
             {
@@ -119,7 +123,11 @@ namespace GymManegementBLL.Services.Classes
         {
             try
             {
-                if (IsEmailExists(UpdatedMember.Email) || IsPhoneExists(UpdatedMember.Phone)) return false;
+                var EmailExists = _unitOfWork.GetRepository<Member>()
+                    .GetAll(X => X.Email == UpdatedMember.Email && X.Id != Id);
+                var PhoneExists = _unitOfWork.GetRepository<Member>()
+                    .GetAll(X => X.Phone == UpdatedMember.Phone && X.Id != Id);
+                if (EmailExists.Any() || PhoneExists.Any()) return false;
                 var Repo = _unitOfWork.GetRepository<Member>();
                 var Member = Repo.GetById(Id);
                 if ( Member is null ) return false;

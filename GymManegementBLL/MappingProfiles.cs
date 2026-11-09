@@ -66,7 +66,7 @@ namespace GymManegementBLL
             CreateMap<CreateMemberViewModel, Address>()
                 .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.BuildingNumber))
                 .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Street))
-                .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.City);
+                .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.City));
             CreateMap<HealthRecordViewModel, HealthRecord>().ReverseMap();
             CreateMap<Member, MemberViewModel>()
                 .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gender.ToString()))

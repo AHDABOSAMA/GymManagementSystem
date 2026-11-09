@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace GymManegementBLL.ViewModels.MemberViewModels
 {
-    internal class HealthRecordViewModel
+    public class HealthRecordViewModel
     {
         [Required(ErrorMessage = "Hight is Required")]
         [Range(0.1, 300, ErrorMessage = "Hight Must Be Greater Than 0.1 And Less Than 300")]
