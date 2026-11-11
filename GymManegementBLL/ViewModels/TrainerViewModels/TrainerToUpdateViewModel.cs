@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace GymManegementBLL.ViewModels.TrainerViewModels
 {
-    internal class TrainerToUpdateViewModel
+    public class TrainerToUpdateViewModel
     {
         public string Name { get; set; } = null!;
         [Required(ErrorMessage = "Email is Required")]

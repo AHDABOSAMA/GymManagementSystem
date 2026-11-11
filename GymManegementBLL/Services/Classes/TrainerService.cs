@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace GymManegementBLL.Services.Classes
 {
-    internal class TrainerService : ITrainerService
+    public class TrainerService : ITrainerService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
