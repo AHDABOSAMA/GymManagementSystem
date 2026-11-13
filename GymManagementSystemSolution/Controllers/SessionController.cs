@@ -74,6 +74,49 @@ namespace GymManagementPL.Controllers
         }
         #endregion
 
+        #region Edit Session
+        public IActionResult Edit(int id)
+        {
+            if (id <= 0)
+            {
+                TempData["ErrorMessage"] = "Invalid Session Id";
+                return RedirectToAction(nameof(Index));
+            }
+            var session = _sessionService.GetSessionToUpdate(id);
+
+            if (session == null)
+            {
+                TempData["ErrorMessage"] = "Session cannot be updated";
+                return RedirectToAction(nameof(Index));
+            }
+
+            LoadTrainersDropDown();
+            return View(session);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(int id, UpdateSessionViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                LoadTrainersDropDown();
+                return View(model);
+            }
+            var result = _sessionService.UpdateSession(model, id);
+
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Session updated successfully!";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Failed to update session.";
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+        #endregion
+
 
         #region Helper Methods
         public void LoadCategoriesDropDown()
