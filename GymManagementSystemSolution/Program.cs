@@ -32,7 +32,7 @@ namespace GymManagementSystemSolution
             builder.Services.AddAutoMapper(X => X.AddProfile(new MappingProfiles()));
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
-
+            builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
             var app = builder.Build();
             #region Data Seeding

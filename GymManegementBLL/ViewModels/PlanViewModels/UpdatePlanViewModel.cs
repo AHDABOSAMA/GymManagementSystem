@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace GymManegementBLL.ViewModels.PlanViewModels
 {
-    internal class UpdatePlanViewModel
+    public class UpdatePlanViewModel
     {
         [Required (ErrorMessage ="Plan Name Is Required")]
         [StringLength(50, ErrorMessage = "Plan Name Must Be Less Than 51 Char")]
@@ -20,7 +20,7 @@ namespace GymManegementBLL.ViewModels.PlanViewModels
         public decimal Price { get; set; }
         [Required(ErrorMessage = "Duration Is Required")]
         [Range(1, 365, ErrorMessage = "Duration Must Be Between 1 And 365 Days")]
-        public int DurationDays { get; set; }
+        public int DurationInDays { get; set; }
       
     }
 }
