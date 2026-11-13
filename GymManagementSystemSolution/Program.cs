@@ -34,6 +34,7 @@ namespace GymManagementSystemSolution
             builder.Services.AddScoped<ITrainerService, TrainerService>();
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
+            builder.Services.AddScoped<ISessionService, SessionService>();
             var app = builder.Build();
             #region Data Seeding
             using var Scope = app.Services.CreateScope();
