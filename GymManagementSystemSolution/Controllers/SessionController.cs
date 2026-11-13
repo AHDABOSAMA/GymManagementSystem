@@ -117,7 +117,42 @@ namespace GymManagementPL.Controllers
         }
         #endregion
 
+        #region Delete Session
+        public IActionResult Delete(int id)
+        {
+            if (id <= 0)
+            {
+                TempData["ErrorMessage"] = "Invalid Session Id";
+                return RedirectToAction(nameof(Index));
+            }
+            var session = _sessionService.GetSessionById(id);
 
+            if (session == null)
+            {
+                TempData["ErrorMessage"] = "Session not found.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            ViewBag.SessionId = session.Id;
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult DeleteConfirmed(int id)
+        {
+            var result = _sessionService.RemoveSession(id);
+
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Session deleted successfully!";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Session cannot be deleted";
+            }
+            return RedirectToAction(nameof(Index));
+        }
+        #endregion
         #region Helper Methods
         public void LoadCategoriesDropDown()
         {
