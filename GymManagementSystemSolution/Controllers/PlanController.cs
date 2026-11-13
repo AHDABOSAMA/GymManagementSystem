@@ -1,7 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using GymManegementBLL.Services.Classes;
 using GymManegementBLL.Services.Interfaces;
 using GymManegementBLL.ViewModels.MemberViewModels;
-using GymManegementBLL.Services.Classes;
+using GymManegementBLL.ViewModels.PlanViewModels;
+using Microsoft.AspNetCore.Mvc;
 namespace GymManagementPL.Controllers
 {
     public class PlanController : Controller
@@ -37,5 +38,42 @@ namespace GymManagementPL.Controllers
             return View(plan);
         }
         #endregion
+        #region Edit Plan
+        public ActionResult Edit(int id)
+        {
+            if (id <= 0)
+            {
+                TempData["ErrorMessage"] = "Invalid Plan Id";
+                return RedirectToAction(nameof(Index));
+            }
+            var Plan = _planService.GetPlanToUpdate(id);
+            if (Plan == null)
+            {
+                TempData["ErrorMessage"] = " Plan Not Found";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(Plan);
+        }
+        [HttpPost]
+        public ActionResult Edit([FromRoute] int id, UpdatePlanViewModel updatePlan)
+        {
+            if (!ModelState.IsValid)
+            {
+                ModelState.AddModelError("WrongData", "Check Data Validation");
+                return View(updatePlan);
+            }
+            var Result = _planService.UpdatePlan(id, updatePlan);
+            if (Result)
+            {
+                TempData["SuccessMessage"] = "Plan Is Update Successfully";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Plan Failed to Update";
+
+            }
+            return RedirectToAction(nameof(Index));
+            #endregion
+        }
     }
 }
