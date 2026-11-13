@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace GymManegementBLL.Services.Classes
 {
-    internal class PlanService : IPlanService
+    public class PlanService : IPlanService
     {
         
 

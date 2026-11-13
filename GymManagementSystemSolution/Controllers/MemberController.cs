@@ -113,7 +113,7 @@ namespace GymManagementPL.Controllers
             return RedirectToAction(nameof(Index));
         }
         #endregion
-        #region Dekete Member
+        #region Delete Member
         public ActionResult Delete(int id)
         {
             if (id <= 0)

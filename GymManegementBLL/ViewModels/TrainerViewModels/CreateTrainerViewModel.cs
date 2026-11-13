@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace GymManegementBLL.ViewModels.TrainerViewModels
 {
-    internal class CreateTrainerViewModel
+    public class CreateTrainerViewModel
     {
         [Required(ErrorMessage = "Name is Required")]
         [StringLength(50, MinimumLength = 2, ErrorMessage = "Name Must Be Between 2 And 50 Char")]
@@ -48,6 +48,7 @@ namespace GymManegementBLL.ViewModels.TrainerViewModels
         [Required(ErrorMessage = "Specialties is Required")]
 
         public Specialties Specialties { get; set; }
-         
+
+        public Gender Gender { get; set; }
     }
 }
