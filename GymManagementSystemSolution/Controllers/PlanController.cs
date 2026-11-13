@@ -73,7 +73,26 @@ namespace GymManagementPL.Controllers
 
             }
             return RedirectToAction(nameof(Index));
-            #endregion
         }
+
+        #endregion
+        #region Activate
+        [HttpPost]
+        public ActionResult Activate(int id)
+        {
+            var Result = _planService.ToggleStatus(id);
+            if (Result)
+            {
+                TempData["SuccessMessage"] = "Plan Status Changed";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Failed To Change Plan Status";
+            }
+            return RedirectToAction(nameof(Index));
+        }
+        #endregion
+
     }
-}
+    }
+
