@@ -195,6 +195,49 @@ Potential improvements include:
 - Improved UI/UX
 - Deployment to a cloud platform
 
+## 🗄️ Database schema
+
+The data layer lives in `GymManegementDAL` and is mapped to SQL Server through EF Core (`GymDbContext`). Every entity derives from `BaseEntity`, which supplies `Id`, `CreatedAt` and `UpdatedAt`.
+
+### Tables
+
+| DbSet | Entity | Primary key | Columns |
+|---|---|---|---|
+| `Members` | `Member` (inherits `GYmUser`) | `Id` | `Name`, `Email` (unique), `Phone` (unique), `DateOfBirth`, `Gender`, `Address` (`BuildingNumber`, `Street`, `City`), `Photo`, `CreatedAt`, `UpdatedAt` |
+| `Trainers` | `Trainer` (inherits `GYmUser`) | `Id` | the same user columns plus `Specialties` |
+| `HealthRecords` | `HealthRecord` | `Id`, also a foreign key to the member | `Height`, `Weight`, `BloodType`, `Note` |
+| `Plans` | `Plan` | `Id` | `Name`, `Description`, `DurationInDays`, `Price`, `IsActive` |
+| `Categories` | `Category` | `Id` | `CategoryName` |
+| `Sessions` | `Session` | `Id` | `Discribtion`, `Capacity`, `StartDate`, `EndDate`, `CategoryId`, `TrainerId` |
+| `Memberships` | `Membership` | composite: `MemberId` + `PlanId` | `EndDate`, `Status` |
+| `MemberSessions` | `MemberSession` | composite: `MemberId` + `SessionId` | `IsAttended` |
+
+### Relationships
+
+- **Member to health record:** one to one. `HealthRecord` is stored in the `Members` table and shares the member's `Id`, so a member and their health record are a single row.
+- **Membership:** a join between `Member` and `Plan`. The key is the pair `(MemberId, PlanId)`, so a member can hold a plan once, with `EndDate` and `Status` on the membership itself.
+- **Session:** belongs to one `Category` (`CategoryId`) and one `Trainer` (`TrainerId`).
+- **Attendance:** `MemberSession` joins `Member` and `Session` with the key `(MemberId, SessionId)` and carries `IsAttended`, so attendance is recorded per member per session.
+
+### Constraints
+
+- Unique indexes on `Email` and `Phone`.
+- Check constraint on email format (`_%@_%._%`).
+- Check constraint on phone: must start with `01` and contain digits only.
+- String columns are mapped to `varchar` with explicit maximum lengths.
+
+### Database setup
+
+1. Have a SQL Server instance available (LocalDB, Express or Developer).
+2. Set the connection string in `GymManagementSystemSolution/appsettings.Development.json` under `ConnectionStrings:DefaultConnection`. The value used during development was:
+   `Server=.;Database=GymManagementGroup03;Trusted_Connection=True;TrustServerCertificate=True;`
+3. Run the web project. On startup `Program.cs` applies any pending migrations (`Database.Migrate()`) and then seeds the reference data, so the schema is created without extra steps.
+4. To apply the migrations by hand instead:
+   `dotnet ef database update --project GymManegementDAL --startup-project GymManagementSystemSolution`
+5. The initial migration is `20261109150004_InitialCreate` in `GymManegementDAL/Data/Migrations`.
+
+---
+
 ## 👨‍💻 Author
 
 **Ahdab Osama**
